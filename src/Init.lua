@@ -4,6 +4,7 @@ local WindUI = {
 	Creator = require("./modules/Creator"),
 	LocalizationModule = require("./modules/Localization"),
 	NotificationModule = require("./components/Notification"),
+	local LoadingScreen = require("./components/LoadingScreen"),
 	Themes = nil,
 	Transparent = false,
 
@@ -222,6 +223,10 @@ function WindUI:GetWindowSize()
 end
 function WindUI:Localization(LocalizationConfig)
 	return WindUI.LocalizationModule:New(LocalizationConfig, Creator)
+end
+
+function WindUI:Loading(config)
+    return LoadingScreen.Show(config, WindUI)
 end
 
 function WindUI:SetLanguage(Value)
