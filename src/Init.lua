@@ -4,7 +4,7 @@ local WindUI = {
 	Creator = require("./modules/Creator"),
 	LocalizationModule = require("./modules/Localization"),
 	NotificationModule = require("./components/Notification"),
-	local LoadingScreen = require("./components/LoadingScreen"),
+	LoadingScreen = require("./components/window/LoadingScreen"),
 	Themes = nil,
 	Transparent = false,
 
