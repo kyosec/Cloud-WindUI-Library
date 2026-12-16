@@ -59,7 +59,7 @@ local Defaults = {
     DisplayOrder = 999,
 
     -- Text
-    Title = "Cloud Service",
+    Title = "Window",
     Subtitle = "Loading...",
     Status = "Starting...",
     TitleFont = "GothamBold",
@@ -570,7 +570,6 @@ function LoadingScreen.Show(config, windui)
 
     local controller = { Closed = false }
     local finished = false
-    local finishedEvent = Instance.new("BindableEvent")
     local currentTween
 
     function controller:SetProgress(value, time)
@@ -602,8 +601,8 @@ function LoadingScreen.Show(config, windui)
     end
 
     function controller:Wait()
-        if not finished then
-            finishedEvent.Event:Wait()
+        while not finished do
+            task.wait()
         end
     end
 
@@ -631,8 +630,6 @@ function LoadingScreen.Show(config, windui)
             gui:Destroy()
 
             finished = true
-            finishedEvent:Fire()
-            finishedEvent:Destroy()
 
             if cfg.OnClose then task.spawn(cfg.OnClose) end
         end)
