@@ -226,7 +226,23 @@ function WindUI:Localization(LocalizationConfig)
 end
 
 function WindUI:Loading(config)
-    return LoadingScreen.Show(config, WindUI)
+    local ok, result = pcall(LoadingScreen.Show, config, WindUI)
+
+    if ok then
+        return result
+    end
+
+    warn("[WindUI] Loading screen failed: " .. tostring(result))
+
+    -- Dummy controller so calls like Loading:SetStatus() don't break
+    local dummy = { Closed = true }
+    function dummy:SetProgress() end
+    function dummy:SetStatus() end
+    function dummy:SetTitle() end
+    function dummy:SetSubtitle() end
+    function dummy:Close() end
+    function dummy:Wait() end
+    return dummy
 end
 
 function WindUI:SetLanguage(Value)
